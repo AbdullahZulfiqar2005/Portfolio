@@ -1,15 +1,36 @@
-import { motion } from 'framer-motion'
-import { Github, ExternalLink, Database, Smartphone, Monitor, Globe, Gamepad2, MessageSquare, Stethoscope, BarChart3 } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useMemo } from 'react'
+import { Github, ExternalLink, Code2, Database, Monitor, BarChart3, Stethoscope, Smartphone, MessageSquare, Globe, Gamepad2 } from 'lucide-react'
 
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState('All')
+
   const projects = [
+    {
+      title: "HomeServe",
+      description: "A premium home service booking application built with Kotlin on Android. Features clean component-based layout patterns, seamless state mapping, interactive scheduling models, and real-time alerts.",
+      tech: ["Kotlin", "Android SDK", "Figma", "Jetpack Compose"],
+      demo: "https://www.figma.com/make/5RGs6uwBXimyAGyManEvHq/Home-Services-Booking-App-UI?p=f&t=JetZQPh8ZT0DkUpo-0",
+      icon: <Smartphone size={20} />,
+      category: "Mobile Development",
+      inProgress: false
+    },
+    {
+      title: "Deep Learning Research Paper",
+      description: "A machine learning pipeline evaluating neural networks over structured scientific datasets, implementing high-performance matrix architectures, tensor graphs, and custom gradient calculations.",
+      tech: ["Python", "PyTorch", "NumPy", "TensorFlow", "Pandas"],
+      demo: "https://drive.google.com/drive/folders/1XaYkIP538ap_Aef-oDBrSMjOmnU98GEs",
+      icon: <Code2 size={20} />,
+      category: "Systems & Research",
+      inProgress: false
+    },
     {
       title: "Global Chat Application",
       description: "A real-time chat application built on Node.js and Express with MongoDB, with a schema designed around conversation history, indexing, and efficient queries. Uses Firebase authentication for secure user management.",
       tech: ["Node.js", "Express", "MongoDB", "Firebase", "Socket.io"],
       github: "https://github.com/AbdullahZulfiqar2005/Chat-App",
       demo: "https://chat-app-two-plum-14.vercel.app/",
-      icon: <MessageSquare size={24} />,
+      icon: <MessageSquare size={20} />,
       category: "Web Development",
       inProgress: false
     },
@@ -19,207 +40,237 @@ const Projects = () => {
       tech: ["Flutter", "Firebase", "Dart", "Google Maps API"],
       github: "https://github.com/AbdullahZulfiqar2005/Bus-tracking-system",
       demo: "https://youtu.be/xAUz_XMPrqw",
-      icon: <Smartphone size={24} />,
+      icon: <Smartphone size={20} />,
       category: "Mobile Development",
       inProgress: false
     },
     {
       title: "Arch Hyprland Dotfiles",
-      description: "Customized Arch Linux with Hyprland window manager and dot files for a seamless and efficient desktop experience, inspired with JaKooLit's Hyprland.",
-      tech: ["Arch", "Hyprland", "Bash", "Linux", "Dotfiles"],
+      description: "A highly customized Linux distribution configuration leveraging the Arch base and Hyprland dynamic tiling window manager, built for maximum keybind efficiency and daily shell productivity.",
+      tech: ["Arch Linux", "Hyprland", "Bash Shell", "Wayland", "Lua"],
       github: "https://github.com/AbdullahZulfiqar2005/custom-linux",
       demo: "https://github.com/AbdullahZulfiqar2005/Arch-Hyprland-Dot-Files/blob/main/images/output.gif",
-      icon: <Monitor size={24} />,
-      category: "System Administration",
+      icon: <Monitor size={20} />,
+      category: "Systems & Research",
       inProgress: false
     },
     {
       title: "NADRA Database System",
-      description: "A database-driven system for managing NADRA-style records. Focused on relational schema design, SQL queries, and role-based access with basic authentication, validation, and reporting.",
-      tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+      description: "A secure relational database application for handling regional citizens record systems. Optimized SQL queries, relational schemas, role-based controls, input validators, and analytical generation.",
+      tech: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
       github: "https://github.com/AbdullahZulfiqar2005/NADRA-Database",
-      icon: <Database size={24} />,
+      icon: <Database size={20} />,
       category: "Web Development",
       inProgress: false
     },
     {
-      title: "Data Analysis & Visualization",
-      description: "A Python-based toolchain for exploring CSV, Excel, and JSON data with a small web UI. Emphasis on data pipelines, transformation, and query-like analysis over interactive visual polish.",
-      tech: ["Python", "Flask", "Pandas", "Matplotlib", "Plotly", "JavaScript"],
+      title: "Data Analysis Toolchain",
+      description: "A custom Python-based analytics pipeline to ingest, parse, and analyze CSV, Excel, and JSON data matrices, presenting high-fidelity plots via a clean Flask backend web application.",
+      tech: ["Python", "Flask", "Pandas", "Matplotlib", "Plotly"],
       github: "https://github.com/AbdullahZulfiqar2005/data-visualization",
       demo: "https://youtu.be/G7XE-2b_-54",
-      icon: <BarChart3 size={24} />,
-      category: "Web Development",
+      icon: <BarChart3 size={20} />,
+      category: "Systems & Research",
       inProgress: false
     },
     {
       title: "MedicAI Center",
-      description: "A comprehensive healthcare application that helps patients connect with doctors, scan and manage medical records, get AI-powered medical assistance, and voice-based support for better healthcare accessibility.",
-      tech: ["React", "Node.js", "MongoDB", "AI/ML", "Voice API"],
-      icon: <Stethoscope size={24} />,
+      description: "A comprehensive telemedicine application connecting patients with healthcare providers, utilizing AI models to scan diagnostics reports and generate voice-enabled clinical explanations.",
+      tech: ["React", "Node.js", "MongoDB", "AI Models", "WebRTC"],
+      icon: <Stethoscope size={20} />,
       category: "Web Development",
       inProgress: true
     },
     {
       title: "Google Homepage Clone",
       description: "A pixel-perfect clone of Google's homepage with responsive design and interactive search functionality.",
-      tech: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
       github: "https://github.com/AbdullahZulfiqar2005/google-clone",
-      demo: "http://abdullahzulfiqar2005.github.io/Google-Clone",
-      icon: <Globe size={24} />,
+      demo: "https://abdullahzulfiqar2005.github.io/Google-Clone",
+      icon: <Globe size={20} />,
       category: "Mini-Project",
       inProgress: false
     },
     {
       title: "Chess Game",
       description: "Interactive chess game with move validation, game state management, and a clean user interface.",
-      tech: ["HTML", "CSS", "JavaScript", "Game Logic"],
+      tech: ["HTML5", "CSS3", "JavaScript", "Game Logic"],
       github: "https://github.com/AbdullahZulfiqar2005/chess-game",
-      demo: "http://abdullahzulfiqar2005.github.io/Chess",
-      icon: <Gamepad2 size={24} />,
+      demo: "https://abdullahzulfiqar2005.github.io/Chess",
+      icon: <Gamepad2 size={20} />,
       category: "Mini-Project",
       inProgress: false
     }
   ]
 
-  const categories = ["All", "Web Development", "Mobile Development", "System Administration", "Mini-Project"]
+  const categories = useMemo(() => ["All", "Systems & Research", "Web Development", "Mobile Development", "Mini-Project"], [])
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === 'All') return projects
+    return projects.filter(p => p.category === activeCategory)
+  }, [activeCategory, projects])
 
   return (
-    <section id="projects" className="section-padding">
-      <div className="container-custom">
+    <section id="projects" className="section-padding relative border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-950/40 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="absolute top-[20%] right-0 w-[400px] h-[400px] bg-accent-orange/[0.015] blur-[150px] pointer-events-none" />
+
+      <div className="container-custom relative z-10">
+        
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
+          className="text-left mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-            My <span className="gradient-text">Projects</span>
+          <span className="font-mono text-xs text-accent-orange font-bold uppercase tracking-widest block mb-2">// 03. COMPLETED_BUILDS</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tighter">
+            Featured <span className="gradient-text-orange font-extrabold">Projects.</span>
           </h2>
-          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-primary-600 to-purple-600 mx-auto rounded-full mb-4 sm:mb-6"></div>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            A showcase of my recent projects and technical implementations
-          </p>
+          <div className="w-16 h-[2px] bg-accent-orange mt-4 rounded-full" />
         </motion.div>
 
-        {/* Project Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 lg:gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative bg-white dark:bg-dark-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-dark-700"
+        {/* Filter Categories Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap gap-2 mb-10 select-none"
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`font-mono text-xs font-semibold py-2 px-4 rounded-xl border transition-all duration-300 ${
+                activeCategory === cat
+                  ? 'bg-accent-orange/15 border-accent-orange text-accent-orange shadow-[0_0_10px_rgba(255,110,48,0.15)]'
+                  : 'bg-white dark:bg-slate-900/35 border-slate-200 dark:border-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-800 hover:text-slate-900 dark:hover:text-white'
+              }`}
             >
-              {/* Project Header */}
-              <div className="p-4 sm:p-6">
-                <div className="flex items-center justify-between mb-3 sm:mb-4 gap-3">
-                  <div className="p-2 sm:p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-                    <span className="[&>*]:w-5 [&>*]:h-5 sm:[&>*]:w-6 sm:[&>*]:h-6">{project.icon}</span>
+              {cat.toUpperCase()}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* Projects Grid Deck */}
+        <motion.div
+          layout
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                layout
+                key={project.title}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4 }}
+                className="cyber-card group p-6 flex flex-col h-full"
+              >
+                {/* Visual hover border overlay */}
+                <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-accent-orange/0 group-hover:bg-accent-orange transition-all duration-300" />
+                
+                {/* Project Header Icons */}
+                <div className="flex justify-between items-start mb-5 gap-3">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-accent-orange group-hover:shadow-[0_0_10px_rgba(255,110,48,0.2)] transition-all duration-300">
+                    {project.icon}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex gap-2">
                     {project.inProgress && (
-                      <span className="text-xs font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/30 px-2 py-1 rounded-full">
-                        In Progress
+                      <span className="font-mono text-[9px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 border border-amber-500/20 rounded">
+                        ACTIVE_DEV
                       </span>
                     )}
-                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-dark-700 px-2 py-1 rounded-full">
+                    <span className="font-mono text-[9px] font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded">
                       {project.category}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-gray-800 dark:text-white mb-2 sm:mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-200">
+                {/* Info titles */}
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight mb-2 group-hover:text-accent-orange transition-colors duration-200">
                   {project.title}
                 </h3>
-
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+                <p className="text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed mb-6 flex-grow">
                   {project.description}
                 </p>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
-                  {project.tech.map((tech, techIndex) => {
-                    const visibility =
-                      techIndex < 4 ? '' : techIndex < 6 ? 'hidden sm:inline-flex' : 'hidden'
-
-                    return (
+                {/* Tech stacks tags */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {project.tech.map((tech) => (
                     <span
-                      key={techIndex}
-                      className={`text-[11px] sm:text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 px-2 py-1 rounded-full ${visibility}`}
+                      key={tech}
+                      className="font-mono text-[9px] font-semibold text-emerald-700 dark:text-accent-lime bg-emerald-50 dark:bg-accent-lime/10 px-2 py-0.5 border border-emerald-200/60 dark:border-accent-lime/20 rounded"
                     >
                       {tech}
                     </span>
-                    )
-                  })}
-                  {project.tech.length > 4 && (
-                    <span className="sm:hidden text-[11px] font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-dark-700 px-2 py-1 rounded-full">
-                      +{project.tech.length - 4}
-                    </span>
+                  ))}
+                </div>
+
+                {/* Active Action Anchors */}
+                <div className="flex items-center gap-4 mt-auto pt-4 border-t border-slate-200 dark:border-slate-900/60 font-mono text-xs">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:dark:text-white flex items-center gap-1.5 group/link transition-colors duration-200"
+                    >
+                      <Github size={14} />
+                      <span>SOURCE</span>
+                    </a>
                   )}
-                  {project.tech.length > 6 && (
-                    <span className="hidden sm:inline-flex text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-dark-700 px-2 py-1 rounded-full">
-                      +{project.tech.length - 6}
-                    </span>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent-orange hover:underline flex items-center gap-1.5 group/link transition-colors duration-200"
+                    >
+                      <ExternalLink size={14} className="text-accent-orange" />
+                      <span>
+                        {project.title === "Deep Learning Research Paper" 
+                          ? "VIEW DRIVE" 
+                          : project.title === "HomeServe" 
+                          ? "FIGMA DESIGN" 
+                          : project.title === "Bus Tracking System" 
+                          ? "WATCH DEMO" 
+                          : "LIVE DEMO"}
+                      </span>
+                    </a>
                   )}
                 </div>
 
-                {/* Project Links */}
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
-                  >
-                    <Github size={16} />
-                    <span>Code</span>
-                  </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
-                  >
-                    <ExternalLink size={16} />
-                    <span>Demo</span>
-                  </a>
-                </div>
-              </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
-              {/* Hover Effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Call to Action */}
+        {/* Global Catalog Link */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mt-10 sm:mt-16"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-center mt-12 select-none"
         >
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Want to see more of my work?
-          </p>
           <a
             href="https://github.com/AbdullahZulfiqar2005"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary inline-flex items-center space-x-2"
+            className="btn-cyber flex items-center gap-2 inline-flex"
           >
-            <Github size={20} />
-            <span>View All Projects</span>
+            <Github size={15} />
+            <span>PULL SYSTEM CATALOG (GITHUB)</span>
           </a>
         </motion.div>
+
       </div>
     </section>
   )
 }
 
-export default Projects 
+export default Projects

@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sun, Moon, Menu, X, ChevronDown, Github, Linkedin, Mail } from 'lucide-react'
+import { Sun, Moon, Menu, X, Terminal as TermIcon, Github, Linkedin, Mail, Cpu, Play, ChevronRight, ChevronDown } from 'lucide-react'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -9,20 +9,37 @@ import Experience from './components/Experience'
 import Contact from './components/Contact'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('about')
+  const [terminalOpen, setTerminalOpen] = useState(false)
+  const [terminalInput, setTerminalInput] = useState('')
+  const [terminalLog, setTerminalLog] = useState([
+    { type: 'sys', text: 'SYSTEM INITIALIZATION SUCCESSFUL.' },
+    { type: 'sys', text: 'CORE KERNEL: Abdullah Zulfiqar Portfolio OS v2.0.0-PROD' },
+    { type: 'sys', text: 'STATUS: Systems bias detected. Welcome, Engineer.' },
+    { type: 'hint', text: 'Type "help" or click the micro-command buttons below to query.' }
+  ])
+
+  const terminalBottomRef = useRef(null)
+  const terminalInputRef = useRef(null)
 
   useEffect(() => {
-    // Check for saved theme preference or default to light mode
     const savedTheme = localStorage.getItem('theme')
-    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    if (savedTheme === 'light') {
+      setDarkMode(false)
+    } else {
       setDarkMode(true)
+    }
+
+    const handleOpenTerm = () => setTerminalOpen(true)
+    window.addEventListener('open-terminal', handleOpenTerm)
+    return () => {
+      window.removeEventListener('open-terminal', handleOpenTerm)
     }
   }, [])
 
   useEffect(() => {
-    // Apply theme to document
     if (darkMode) {
       document.documentElement.classList.add('dark')
       localStorage.setItem('theme', 'dark')
@@ -32,9 +49,7 @@ function App() {
     }
   }, [darkMode])
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-  }
+  const toggleDarkMode = () => setDarkMode(!darkMode)
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId)
@@ -46,20 +61,18 @@ function App() {
 
   const navItems = useMemo(
     () => [
-      { id: 'about', label: 'About' },
-      { id: 'skills', label: 'Skills' },
-      { id: 'projects', label: 'Projects' },
-      { id: 'experience', label: 'Experience' },
-      { id: 'contact', label: 'Contact' }
+      { id: 'about', label: '01. About' },
+      { id: 'skills', label: '02. Tooling' },
+      { id: 'projects', label: '03. Work' },
+      { id: 'experience', label: '04. Experience' },
+      { id: 'contact', label: '05. Contact' }
     ],
     []
   )
 
   useEffect(() => {
     const sectionIds = navItems.map((i) => i.id)
-    const nodes = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
+    const nodes = sectionIds.map((id) => document.getElementById(id)).filter(Boolean)
 
     if (nodes.length === 0) return
 
@@ -70,85 +83,215 @@ function App() {
           .sort((a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0))
         if (visible[0]?.target?.id) setActiveSection(visible[0].target.id)
       },
-      { root: null, rootMargin: '-20% 0px -65% 0px', threshold: [0.05, 0.1, 0.2, 0.35] }
+      { root: null, rootMargin: '-25% 0px -60% 0px', threshold: [0.05, 0.1, 0.2] }
     )
 
     nodes.forEach((n) => obs.observe(n))
     return () => obs.disconnect()
   }, [navItems])
 
+  // Scroll terminal logs to bottom
+  useEffect(() => {
+    if (terminalBottomRef.current) {
+      terminalBottomRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [terminalLog, terminalOpen])
+
+  // Handle focus on terminal open
+  useEffect(() => {
+    if (terminalOpen && terminalInputRef.current) {
+      setTimeout(() => {
+        terminalInputRef.current?.focus()
+      }, 300)
+    }
+  }, [terminalOpen])
+
+  // Execute shell commands
+  const executeCommand = (cmd) => {
+    const trimmed = cmd.trim().toLowerCase()
+    if (!trimmed) return
+
+    const newLog = [...terminalLog, { type: 'in', text: `abdullah@portfolio:~$ ${cmd}` }]
+
+    switch (trimmed) {
+      case 'help':
+        newLog.push(
+          { type: 'out', text: 'Available commands:' },
+          { type: 'out', text: '  neofetch       - Display systems overview & specifications' },
+          { type: 'out', text: '  list-patches   - Display Haiku OS kernel patch submissions' },
+          { type: 'out', text: '  projects       - Quick summary of core projects' },
+          { type: 'out', text: '  contact        - Display communications payload' },
+          { type: 'out', text: '  clear          - Flush console buffer' }
+        )
+        break
+      case 'neofetch':
+        newLog.push({
+          type: 'out',
+          text: `
+      /\\_/\\      abdullah@portfolio
+     ( o.o )     ------------------
+      > ^ <      OS: Abdullah Portfolio OS v2.0
+    /|     |\\    HOST: PUCIT, Univ. of Punjab
+   |_|_____|_|   KERNEL: Linux (Arch Linux daily driver)
+                 SHELL: React JS Custom Runtime
+                 STACK: Spring Boot, Go, C, C++, Java, Kotlin, Python
+                 CONTRIB: OWASP ZAP (Merged), Haiku OS (Patches)
+                 FOCUS: Backend + AI along with systems, Linux
+`
+        })
+        break
+      case 'list-patches':
+        newLog.push(
+          { type: 'out', text: 'Haiku OS Kernel Patches (review.haiku-os.org):' },
+          { type: 'link', text: '• btrfs_create() implementation', url: 'https://review.haiku-os.org/c/haiku/+/1531/13' },
+          { type: 'link', text: '• zstd decompression (regular extent)', url: 'https://review.haiku-os.org/c/haiku/+/10325' },
+          { type: 'link', text: '• zstd decompression (inline extent)', url: 'https://review.haiku-os.org/c/haiku/+/10309' },
+          { type: 'link', text: '• unknown compression fail-soft handling', url: 'https://review.haiku-os.org/c/haiku/+/10263' }
+        )
+        break
+      case 'projects':
+        newLog.push(
+          { type: 'out', text: 'Core Projects:' },
+          { type: 'out', text: '• HomeServe  - Kotlin home services provider app' },
+          { type: 'out', text: '• ML Paper   - Deep learning architecture research paper' },
+          { type: 'out', text: '• Bus Tracker- Real-time navigation with Flutter & Firebase' },
+          { type: 'out', text: '• Chat App   - Node.js, Express & Socket.io global chat' }
+        )
+        break
+      case 'contact':
+        newLog.push(
+          { type: 'out', text: 'Communications payload route:' },
+          { type: 'out', text: '• Email: abdullahzulfiqar580@gmail.com' },
+          { type: 'out', text: '• GitHub: github.com/AbdullahZulfiqar2005' },
+          { type: 'out', text: '• LinkedIn: linkedin.com/in/abdullah-zulfiqar-7a4240287' }
+        )
+        break
+      case 'clear':
+        setTerminalLog([])
+        setTerminalInput('')
+        return
+      default:
+        newLog.push({ type: 'out', text: `sh: command not found: ${trimmed}. Type "help" for a list of available actions.` })
+    }
+
+    setTerminalLog(newLog)
+    setTerminalInput('')
+  }
+
+  const handleTerminalSubmit = (e) => {
+    e.preventDefault()
+    executeCommand(terminalInput)
+  }
+
   return (
     <div
-      className={`min-h-screen transition-colors duration-300 ${
-        darkMode ? 'bg-dark-900 text-white' : 'bg-gray-50 text-gray-900'
+      className={`min-h-screen transition-colors duration-500 overflow-x-hidden ${
+        darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
       }`}
     >
-      {/* Global background */}
-      <div className="pointer-events-none fixed inset-0 opacity-100">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_10%_10%,rgba(56,189,248,0.18)_0%,rgba(0,0,0,0)_60%)] dark:bg-[radial-gradient(60%_50%_at_10%_10%,rgba(56,189,248,0.20)_0%,rgba(0,0,0,0)_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_90%_15%,rgba(168,85,247,0.18)_0%,rgba(0,0,0,0)_60%)] dark:bg-[radial-gradient(55%_45%_at_90%_15%,rgba(168,85,247,0.20)_0%,rgba(0,0,0,0)_60%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08),rgba(255,255,255,0))] dark:bg-[linear-gradient(to_bottom,rgba(255,255,255,0.04),rgba(255,255,255,0))]" />
+      {/* Dynamic tactile grid backdrop */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-0 dot-grid opacity-[0.15] dark:opacity-[0.07]" />
+        {/* Subtle decorative grid lines */}
+        <div className="absolute left-[8%] top-0 bottom-0 w-[1px] bg-slate-200/50 dark:bg-slate-800/10 hidden md:block" />
+        <div className="absolute left-[300px] top-0 bottom-0 w-[1px] bg-slate-200/50 dark:bg-slate-800/10 hidden lg:block" />
+        <div className="absolute right-[8%] top-0 bottom-0 w-[1px] bg-slate-200/50 dark:bg-slate-800/10 hidden md:block" />
+
+        {/* Dynamic gradient background glows */}
+        <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] rounded-full bg-accent-orange/[0.04] dark:bg-accent-orange/[0.03] blur-[150px] animate-pulse-slow" />
+        <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full bg-accent-lime/[0.03] dark:bg-accent-lime/[0.02] blur-[120px] animate-pulse-slow" style={{ animationDelay: '2s' }} />
       </div>
 
-      {/* Mobile top bar */}
+      {/* Floating Header */}
       <nav
-        className={`md:hidden fixed top-0 w-full z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
           darkMode
-            ? 'bg-dark-800/80 backdrop-blur-md border-b border-dark-700'
-            : 'bg-white/80 backdrop-blur-md border-b border-gray-200'
+            ? 'bg-slate-950/80 border-slate-900/80 backdrop-blur-md'
+            : 'bg-white/80 border-slate-200/80 backdrop-blur-md'
         }`}
       >
-        <div className="container-custom px-4 sm:px-6">
-          <div className="flex justify-between items-center h-16">
-            <div className="text-lg font-bold gradient-text">AZ</div>
-
-            <div className="flex items-center gap-2">
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={toggleDarkMode}
-                className={`p-2 rounded-lg transition-colors duration-200 ${
-                  darkMode ? 'text-yellow-300 hover:bg-dark-700' : 'text-gray-700 hover:bg-gray-100'
-                }`}
-                aria-label="Toggle theme"
-              >
-                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-              </motion.button>
-
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors duration-200 ${
-                  darkMode ? 'text-gray-200 hover:bg-dark-700' : 'text-gray-700 hover:bg-gray-100'
-                }`}
-                aria-label="Toggle menu"
-              >
-                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between h-20">
+          {/* Logo / Mono Specs */}
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-sm font-bold tracking-tight bg-slate-950 dark:bg-slate-900 px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-md text-accent-orange">
+              AZ_SYS_v2.0
+            </span>
+            <div className="hidden sm:flex flex-col text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-tight">
+              <span>STATUS: ACTIVE // STACK: SPRING BOOT + GO</span>
+              <span>DEV: BACKEND + AI // LINUX SYSTEMS</span>
             </div>
+          </div>
+
+          {/* Desktop Nav Items */}
+          <div className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`font-mono text-xs font-semibold tracking-wider transition-colors duration-200 hover:text-accent-orange ${
+                  activeSection === item.id ? 'text-accent-orange' : 'text-slate-400'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Controls & Mob menu trigger */}
+          <div className="flex items-center gap-3">
+            {/* Toggle Console */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setTerminalOpen(true)}
+              className="p-2 rounded-lg border border-slate-200 dark:border-slate-850 bg-slate-100/40 dark:bg-slate-900/40 text-emerald-600 dark:text-accent-lime hover:border-emerald-600/40 dark:hover:border-accent-lime/40 transition-colors duration-200 flex items-center gap-2"
+              title="Activate Systems Shell"
+            >
+              <TermIcon size={16} />
+              <span className="hidden sm:inline font-mono text-xs font-semibold">sh</span>
+            </motion.button>
+
+            {/* Dark/Light mode */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleDarkMode}
+              className={`p-2 rounded-lg border transition-colors duration-200 ${
+                darkMode
+                  ? 'border-slate-800 bg-slate-900 text-amber-400 hover:border-amber-400/30'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+              }`}
+              aria-label="Toggle theme"
+            >
+              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+            </motion.button>
+
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg border border-slate-800 text-slate-400 hover:text-white"
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
 
+        {/* Mobile Dropdown menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className={`border-t ${darkMode ? 'border-dark-700' : 'border-gray-200'}`}
+              className="md:hidden border-t border-slate-900 bg-slate-950/95"
             >
-              <div className="px-4 py-3 space-y-1">
+              <div className="px-6 py-5 space-y-4">
                 {navItems.map((item) => (
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`w-full text-left py-2 px-3 rounded-lg font-medium transition-colors duration-200 ${
-                      activeSection === item.id
-                        ? darkMode
-                          ? 'bg-dark-700 text-white'
-                          : 'bg-gray-100 text-gray-900'
-                        : darkMode
-                          ? 'text-gray-300 hover:bg-dark-700'
-                          : 'text-gray-700 hover:bg-gray-100'
+                    className={`block w-full text-left font-mono text-sm py-2 transition-colors duration-200 ${
+                      activeSection === item.id ? 'text-accent-orange' : 'text-slate-400'
                     }`}
                   >
                     {item.label}
@@ -160,129 +303,167 @@ function App() {
         </AnimatePresence>
       </nav>
 
-      {/* Desktop sidebar layout */}
-      <div className="relative z-10 md:grid md:grid-cols-[280px_1fr] md:gap-10 md:items-start">
-        <aside className="hidden md:block sticky top-0 h-screen px-6 py-10">
-          <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="rounded-2xl border border-gray-200/70 dark:border-dark-700/70 bg-white/70 dark:bg-dark-800/60 backdrop-blur-md p-6"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-xl font-bold tracking-tight">Abdullah Zulfiqar</div>
-                <div className="mt-1 text-sm text-gray-600 dark:text-gray-300">
-                  Software Engineer
-                </div>
-                <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                  Systems • Backend • Mobile • Web • Open Source
-                </div>
-              </div>
+      {/* Main Content Layout */}
+      <main className="relative z-10 pt-20">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
 
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={toggleDarkMode}
-                className={`p-2 rounded-xl transition-colors duration-200 ${
-                  darkMode ? 'text-yellow-300 hover:bg-dark-700' : 'text-gray-800 hover:bg-gray-100'
-                }`}
-                aria-label="Toggle theme"
-              >
-                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-              </motion.button>
-            </div>
-
-            <div className="mt-6 space-y-1">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${
-                      isActive
-                        ? darkMode
-                          ? 'bg-dark-700 text-white'
-                          : 'bg-gray-100 text-gray-900'
-                        : darkMode
-                          ? 'text-gray-300 hover:bg-dark-700'
-                          : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="navActiveDot"
-                        className="h-2 w-2 rounded-full bg-gradient-to-r from-sky-400 to-fuchsia-400"
-                      />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="mt-6 flex items-center gap-2">
-              <a
-                href="https://github.com/AbdullahZulfiqar2005"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`p-2 rounded-xl transition-colors duration-200 ${
-                  darkMode ? 'text-gray-200 hover:bg-dark-700' : 'text-gray-800 hover:bg-gray-100'
-                }`}
-                aria-label="GitHub"
-              >
-                <Github size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/abdullah-zulfiqar-7a4240287"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`p-2 rounded-xl transition-colors duration-200 ${
-                  darkMode ? 'text-gray-200 hover:bg-dark-700' : 'text-gray-800 hover:bg-gray-100'
-                }`}
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a
-                href="mailto:abdullahzulfiqar580@gmail.com"
-                className={`p-2 rounded-xl transition-colors duration-200 ${
-                  darkMode ? 'text-gray-200 hover:bg-dark-700' : 'text-gray-800 hover:bg-gray-100'
-                }`}
-                aria-label="Email"
-              >
-                <Mail size={18} />
-              </a>
-            </div>
-          </motion.div>
-        </aside>
-
-        <main className="pt-16 md:pt-0">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Contact />
-        </main>
-      </div>
-
-      {/* Scroll to Top Button */}
+      {/* Scroll to Top */}
       <motion.button
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-6 right-6 p-3 rounded-full shadow-lg transition-colors duration-200 z-50 ${
+        className={`fixed bottom-6 right-6 p-3 rounded-full shadow-lg transition-colors duration-200 z-40 ${
           darkMode
-            ? 'bg-dark-700 hover:bg-dark-600 text-white border border-dark-600'
-            : 'bg-white hover:bg-gray-100 text-gray-800 border border-gray-200'
+            ? 'bg-slate-900 hover:bg-slate-850 text-white border border-slate-800'
+            : 'bg-white hover:bg-slate-100 text-slate-800 border border-slate-200'
         }`}
       >
-        <ChevronDown className="rotate-180" size={20} />
+        <ChevronDown className="rotate-180" size={18} />
       </motion.button>
+
+      {/* Futuristic Systems Shell Panel (Slide-up drawer) */}
+      <AnimatePresence>
+        {terminalOpen && (
+          <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end justify-center">
+            {/* Click outside to close */}
+            <div className="absolute inset-0" onClick={() => setTerminalOpen(false)} />
+
+            {/* Terminal Window */}
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 220 }}
+              className="relative w-full max-w-4xl h-[500px] bg-slate-900 border-t border-x border-slate-800 rounded-t-3xl shadow-2xl flex flex-col overflow-hidden z-10 scanline"
+            >
+              {/* Terminal Title Bar */}
+              <div className="flex items-center justify-between px-6 py-4 bg-slate-950 border-b border-slate-800 select-none">
+                <div className="flex items-center gap-3">
+                  <div className="flex gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-red-500/80 cursor-pointer" onClick={() => setTerminalOpen(false)} />
+                    <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <span className="w-3 h-3 rounded-full bg-green-500/80" />
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                    <Cpu size={12} className="text-accent-lime" />
+                    abdullah@systems-pro: /usr/bin/sh
+                  </span>
+                </div>
+                <button
+                  onClick={() => setTerminalOpen(false)}
+                  className="font-mono text-xs text-slate-500 hover:text-white px-2 py-1 border border-slate-800 hover:border-slate-600 rounded transition-all duration-200"
+                >
+                  ESC / CLOSE
+                </button>
+              </div>
+
+              {/* Logs Screen */}
+              <div className="flex-1 p-6 overflow-y-auto font-mono text-xs leading-relaxed space-y-3 bg-slate-900/90 text-slate-300">
+                {terminalLog.map((log, idx) => {
+                  if (log.type === 'sys') {
+                    return (
+                      <div key={idx} className="text-accent-blue font-bold flex items-center gap-2">
+                        <span className="text-[10px] bg-accent-blue/15 px-1.5 py-0.5 rounded border border-accent-blue/30 text-accent-blue">SYSTEM</span>
+                        <span>{log.text}</span>
+                      </div>
+                    )
+                  }
+                  if (log.type === 'hint') {
+                    return (
+                      <div key={idx} className="text-accent-lime/80 italic flex items-center gap-2">
+                        <span>ℹ️</span>
+                        <span>{log.text}</span>
+                      </div>
+                    )
+                  }
+                  if (log.type === 'in') {
+                    return (
+                      <div key={idx} className="text-white font-bold flex items-center gap-1">
+                        <span>{log.text}</span>
+                      </div>
+                    )
+                  }
+                  if (log.type === 'link') {
+                    return (
+                      <div key={idx} className="pl-4 flex items-center gap-2">
+                        <span className="text-accent-orange">→</span>
+                        <a
+                          href={log.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent-lime hover:underline flex items-center gap-1 font-semibold"
+                        >
+                          {log.text}
+                          <ChevronRight size={12} className="mt-0.5" />
+                        </a>
+                      </div>
+                    )
+                  }
+                  return (
+                    <pre key={idx} className="whitespace-pre-wrap pl-4 text-slate-400 font-medium">
+                      {log.text}
+                    </pre>
+                  )
+                })}
+                <div ref={terminalBottomRef} />
+              </div>
+
+              {/* Interactive Micro Command Bar */}
+              <div className="px-6 py-3 bg-slate-950/80 border-t border-slate-800/80 flex items-center gap-2 flex-wrap select-none">
+                <span className="font-mono text-[10px] text-slate-500 uppercase tracking-wider font-bold">Quick commands:</span>
+                <button
+                  onClick={() => executeCommand('neofetch')}
+                  className="font-mono text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-600 px-2.5 py-1 rounded text-slate-300 hover:text-white transition-all duration-200"
+                >
+                  neofetch
+                </button>
+                <button
+                  onClick={() => executeCommand('list-patches')}
+                  className="font-mono text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-accent-lime/40 px-2.5 py-1 rounded text-accent-lime hover:text-white transition-all duration-200"
+                >
+                  list-patches
+                </button>
+                <button
+                  onClick={() => executeCommand('projects')}
+                  className="font-mono text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-accent-orange/40 px-2.5 py-1 rounded text-accent-orange hover:text-white transition-all duration-200"
+                >
+                  projects
+                </button>
+                <button
+                  onClick={() => executeCommand('contact')}
+                  className="font-mono text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-600 px-2.5 py-1 rounded text-slate-300 hover:text-white transition-all duration-200"
+                >
+                  contact
+                </button>
+              </div>
+
+              {/* Terminal Stdin Input Bar */}
+              <form onSubmit={handleTerminalSubmit} className="px-6 py-4 bg-slate-950 border-t border-slate-800 flex items-center gap-3">
+                <span className="font-mono text-xs font-bold text-accent-orange">abdullah@portfolio:~$</span>
+                <input
+                  ref={terminalInputRef}
+                  type="text"
+                  value={terminalInput}
+                  onChange={(e) => setTerminalInput(e.target.value)}
+                  placeholder="Type 'help' or commands..."
+                  className="flex-1 bg-transparent font-mono text-xs text-white placeholder-slate-600 outline-none border-none py-1"
+                />
+                <button type="submit" className="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-accent-lime hover:border-accent-lime/40 transition-all duration-200">
+                  <Play size={12} className="fill-current" />
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

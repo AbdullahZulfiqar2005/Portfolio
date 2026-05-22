@@ -1,245 +1,278 @@
 import { motion } from 'framer-motion'
-import { Briefcase, Calendar, MapPin, ExternalLink, GitBranch, Database, Cpu } from 'lucide-react'
+import { Briefcase, Calendar, MapPin, ExternalLink, GitBranch, Database, Cpu, Layers, ShieldCheck } from 'lucide-react'
 
 const Experience = () => {
+  const haikuPatches = [
+    { name: 'btrfs_create() filesystem implementation', url: 'https://review.haiku-os.org/c/haiku/+/1531/13', desc: 'Wrote kernel implementation logic for btrfs file creation routines.' },
+    { name: 'zstd decompression support (regular extent)', url: 'https://review.haiku-os.org/c/haiku/+/10325', desc: 'Added zstd compressed regular extent decoding filters to file read pipelines.' },
+    { name: 'zstd decompression support (inline extent)', url: 'https://review.haiku-os.org/c/haiku/+/10309', desc: 'Resolved inline extent decompression paths within the btrfs driver kernel modules.' },
+    { name: 'Unknown compression soft recovery handler', url: 'https://review.haiku-os.org/c/haiku/+/10263', desc: 'Prevented kernel panics by implementing soft recovery pathways for unknown algorithms.' }
+  ]
+
+  const zapPRs = [
+    { name: 'OWASP ZAP Extensions PR #7013', url: 'https://github.com/zaproxy/zap-extensions/pull/7013', desc: 'Added robust unit tests in ascanrulesBeta to isolate scanner rules.' },
+    { name: 'OWASP ZAP Extensions PR #7058 (Merged)', url: 'https://github.com/zaproxy/zap-extensions/pull/7058', desc: 'Improved regression safety of scanner rule verification layers.' }
+  ]
+
   return (
-    <section id="experience" className="section-padding">
-      <div className="container-custom">
+    <section id="experience" className="section-padding relative border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-950/40 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="absolute bottom-0 left-[10%] w-[350px] h-[350px] bg-accent-orange/[0.01] blur-[150px] pointer-events-none" />
+
+      <div className="container-custom relative z-10">
+        
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-left mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Experience</span>
+          <span className="font-mono text-xs text-accent-orange font-bold uppercase tracking-widest block mb-2">// 04. EXPERIENCE_TIMELINE</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tighter">
+            Work &amp; <span className="gradient-text-orange font-extrabold">Open Source.</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary-600 to-purple-600 mx-auto rounded-full mb-6"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Work, open source, and hands‑on engineering across the stack.
-          </p>
+          <div className="w-16 h-[2px] bg-accent-orange mt-4 rounded-full" />
         </motion.div>
 
-        <div className="max-w-4xl mx-auto space-y-10">
-          {/* Education */}
+        {/* Timeline Stack */}
+        <div className="max-w-4xl mx-auto relative border-l border-slate-200 dark:border-slate-800 pl-6 md:pl-10 space-y-12 text-left">
+          
+          {/* Timeline Dot Connector Indicator */}
+          <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-accent-orange via-slate-200 dark:via-slate-800 to-transparent pointer-events-none" />
+
+          {/* Experience Item: Haiku OS Kernel Contributions */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-800 p-6"
+            className="relative"
           >
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-                  <Briefcase size={24} />
+            {/* Timeline Dot */}
+            <span className="absolute -left-[31px] md:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border-2 border-emerald-600 dark:border-accent-lime z-10 shadow-[0_0_8px_rgba(16,185,129,0.3)] dark:shadow-[0_0_8px_rgba(212,255,63,0.4)]" />
+            
+            <div className="cyber-card p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-accent-lime">
+                    <GitBranch size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight">Haiku OS &amp; Community</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">Merged Kernel Code Contributions (C++)</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-                    BS Computer Science
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    PUCIT &mdash; University of the Punjab, Lahore
-                  </p>
+                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 py-1 border border-slate-200 dark:border-slate-900 rounded-md">
+                  <Calendar size={12} className="text-emerald-600 dark:text-accent-lime" />
+                  <span>ACTIVE KERNEL CONTRIBUTOR</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-                <Calendar size={16} />
-                <span>Ongoing</span>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed mb-6">
+                Active systems-level engineer focused on core kernel capabilities, writing C++ updates to filesystem drivers, memory decompressors, and resource controls:
+              </p>
+
+              {/* Haiku Patches grid */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                {haikuPatches.map((patch) => (
+                  <a
+                    key={patch.name}
+                    href={patch.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-900/80 hover:border-emerald-500/30 dark:hover:border-accent-lime/30 rounded-2xl flex flex-col gap-1.5 transition-all duration-300 group/patch"
+                  >
+                    <div className="flex justify-between items-start gap-2">
+                      <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 group-hover/patch:text-emerald-600 dark:group-hover/patch:text-accent-lime transition-colors duration-200 leading-tight">
+                        {patch.name}
+                      </span>
+                      <ExternalLink size={12} className="text-slate-500 group-hover/patch:text-emerald-600 dark:group-hover/patch:text-accent-lime transition-colors duration-200 mt-0.5 flex-shrink-0" />
+                    </div>
+                    <span className="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
+                      {patch.desc}
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
-            <ul className="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
-              <li>Focused on operating systems, computer networks, databases, and information security.</li>
-              <li>Projects emphasize database design, queries, and reliable backend behaviour.</li>
-            </ul>
           </motion.div>
 
-          {/* Freelance */}
+          {/* Experience Item: OWASP ZAP Contributions */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-800 p-6"
+            className="relative"
           >
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-                  <Briefcase size={24} />
+            {/* Timeline Dot */}
+            <span className="absolute -left-[31px] md:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border-2 border-emerald-600 dark:border-accent-lime z-10 shadow-[0_0_8px_rgba(16,185,129,0.3)] dark:shadow-[0_0_8px_rgba(212,255,63,0.4)]" />
+            
+            <div className="cyber-card p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-accent-lime">
+                    <ShieldCheck size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight">OWASP ZAP &amp; Security</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">Open Source Security Tooling &amp; Testing (Java)</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-                    Freelance Software Developer
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    Security‑adjacent tooling + backend modules
-                  </p>
+                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 py-1 border border-slate-200 dark:border-slate-900 rounded-md">
+                  <Calendar size={12} className="text-emerald-600 dark:text-accent-lime" />
+                  <span>MERGED SECURITY PULL REQUESTS</span>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-                <Calendar size={16} />
-                <span>Present</span>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed mb-6">
+                Contributed code rules and regression scan rule safeguards to the official OWASP ZAP Extensions repository. Improved scanning reliability and regression safety of rules while working within a mature CI/CD ecosystem and detailed peer-review pipeline:
+              </p>
+
+              {/* OWASP ZAP PRs grid */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                {zapPRs.map((pr) => (
+                  <a
+                    key={pr.name}
+                    href={pr.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-900/80 hover:border-emerald-500/30 dark:hover:border-accent-lime/30 rounded-2xl flex flex-col gap-1.5 transition-all duration-300 group/patch"
+                  >
+                    <div className="flex justify-between items-start gap-2">
+                      <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 group-hover/patch:text-emerald-600 dark:group-hover/patch:text-accent-lime transition-colors duration-200 leading-tight">
+                        {pr.name}
+                      </span>
+                      <ExternalLink size={12} className="text-slate-500 group-hover/patch:text-emerald-600 dark:group-hover/patch:text-accent-lime transition-colors duration-200 mt-0.5 flex-shrink-0" />
+                    </div>
+                    <span className="text-[10px] text-slate-600 dark:text-slate-400 font-sans leading-tight">
+                      {pr.desc}
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
+          </motion.div>
 
-            <div className="mt-4 grid md:grid-cols-2 gap-6">
-              <div className="rounded-lg bg-gray-50 dark:bg-dark-700/60 p-4 border border-gray-200/70 dark:border-dark-600/60">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-sm font-semibold text-gray-800 dark:text-white">
-                    Android reverse engineering (authorized)
+          {/* Experience Item: Freelance Software Developer */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            {/* Timeline Dot */}
+            <span className="absolute -left-[31px] md:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border-2 border-accent-orange z-10 shadow-[0_0_8px_rgba(255,110,48,0.4)]" />
+            
+            <div className="cyber-card p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-accent-orange">
+                    <Briefcase size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight">Freelance Software Developer</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">Security-Adjacent Tooling &amp; Backend Systems</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 py-1 border border-slate-200 dark:border-slate-900 rounded-md">
+                  <Calendar size={12} className="text-accent-orange" />
+                  <span>PRESENT // CLIENTS</span>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4 mt-6">
+                
+                {/* Decompilation card */}
+                <div className="p-4 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-900/80 rounded-2xl flex flex-col text-left">
+                  <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-1.5">
+                    <Layers size={14} className="text-accent-orange" />
+                    Authorized Android Reverse Eng.
                   </span>
+                  <ul className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+                    <li>Decompiled APK classes to reverse-engineer control patterns triggered on program boots.</li>
+                    <li>Patched logic validation gates and generated verified test distributions.</li>
+                    <li>Manipulated layouts, graphics, and string tables directly within decompiled asset files.</li>
+                  </ul>
                 </div>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                  <li>
-                    Decompiled an Android application to trace an integrity check triggered during app startup, and
-                    mapped the control flow to the relevant classes and methods.
-                  </li>
-                  <li>
-                    Produced a test build with patched logic to disable the integrity gate for research / QA and
-                    re‑signed the APK for controlled distribution.
-                  </li>
-                  <li>
-                    Implemented UI changes by editing resources (layouts, strings, drawables) without access to the
-                    original source code.
-                  </li>
-                </ul>
-              </div>
 
-              <div className="rounded-lg bg-gray-50 dark:bg-dark-700/60 p-4 border border-gray-200/70 dark:border-dark-600/60">
-                <div className="flex items-center gap-2 mb-2">
-                  <Database size={16} className="text-primary-600 dark:text-primary-400" />
-                  <span className="text-sm font-semibold text-gray-800 dark:text-white">
-                    FBR digital invoicing module
+                {/* Digital invoicing card */}
+                <div className="p-4 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-900/80 rounded-2xl flex flex-col text-left">
+                  <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 mb-2 flex items-center gap-1.5">
+                    <Database size={14} className="text-accent-orange" />
+                    FBR compliant tax module
                   </span>
+                  <ul className="space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+                    <li>Implemented compliant digital invoicing scripts in Python validating regional tax models.</li>
+                    <li>Constructed MySQL query triggers to auto-stream invoice transactions.</li>
+                    <li>Wrote strict unit tests ensuring reproducible, transaction-safe PDF generation.</li>
+                  </ul>
                 </div>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                  <li>
-                    Designed and implemented a Python backend module to generate FBR‑compliant digital invoices,
-                    including tax calculation and validation rules.
-                  </li>
-                  <li>
-                    Integrated the module into a MySQL‑backed workflow and automated PDF invoice generation for
-                    client operations.
-                  </li>
-                  <li>
-                    Focused on correctness and maintainability: clear data models, predictable formatting, and
-                    repeatable generation.
-                  </li>
-                </ul>
+
               </div>
             </div>
           </motion.div>
 
-          {/* Open Source & Achievements */}
+          {/* Experience Item: Education */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-800 p-6"
+            className="relative"
           >
-            <div className="flex items-start justify-between gap-4 flex-wrap mb-4">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-                  <GitBranch size={24} />
+            {/* Timeline Dot */}
+            <span className="absolute -left-[31px] md:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-800 z-10" />
+            
+            <div className="cyber-card p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-400">
+                    <Cpu size={18} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight">BS Computer Science</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">PUCIT &mdash; University of the Punjab, Lahore</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-                    Open Source &amp; Community
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    Real contributions to long‑lived projects.
-                  </p>
+                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 py-1 border border-slate-200 dark:border-slate-900 rounded-md">
+                  <Calendar size={12} className="text-slate-400" />
+                  <span>ONGOING // PUCIT</span>
                 </div>
               </div>
-              <a
-                href="https://github.com/AbdullahZulfiqar2005"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-primary-600 dark:text-primary-400 hover:underline"
-              >
-                <ExternalLink size={16} />
-                <span>GitHub profile</span>
-              </a>
-            </div>
-            <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-              <li>Active GitHub contributor with a focus on tooling, backend logic, and systems behaviour.</li>
-              <li>
-                Merged pull requests in <span className="font-medium">OWASP ZAP</span> (PRs #7013, #7058),
-                working in a large security‑focused Java codebase.
-              </li>
-              <li>
-                Contributions to <span className="font-medium">Haiku OS</span> (tickets 19898, 19914), touching a
-                real operating system stack.
-              </li>
-            </ul>
-          </motion.div>
-
-          {/* Current Focus */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            viewport={{ once: true }}
-            className="rounded-xl border border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-800 p-6"
-          >
-            <div className="flex items-start gap-4 mb-4">
-              <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
-                <Cpu size={24} />
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-                  Current Direction
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
-                  Building depth in systems while staying practical about shipped software.
-                </p>
-              </div>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600 dark:text-gray-300">
-              <div className="space-y-2">
-                <h4 className="font-semibold text-gray-800 dark:text-white">Short‑ to mid‑term</h4>
-                <ul className="space-y-1">
-                  <li>Backend engineering roles with a focus on reliability and correctness.</li>
-                  <li>Systems‑aware development on Linux, networking, and infrastructure‑heavy projects.</li>
-                  <li>Opportunities that value clear thinking over buzzwords.</li>
-                </ul>
-              </div>
-              <div className="space-y-2">
-                <h4 className="font-semibold text-gray-800 dark:text-white">Long‑term</h4>
-                <ul className="space-y-1">
-                  <li>Independent researcher‑engineer at the intersection of computing and physics.</li>
-                  <li>AI / ML work grounded in strong mathematical and systems foundations.</li>
-                  <li>Contributing to open, long‑lived infrastructure and research tools.</li>
-                </ul>
-              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+                Core coursework emphasizes computer networking protocols, database engine schemas, advanced algorithms, and systems architectures. Research projects focus on mathematical modeling, deep learning architectures, and high-performance algorithms.
+              </p>
             </div>
           </motion.div>
 
-          {/* Location / Availability */}
+          {/* Location details bento card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-gray-200 dark:border-dark-700 bg-white dark:bg-dark-800 p-6 flex flex-wrap items-center justify-between gap-4"
+            transition={{ duration: 0.6 }}
+            className="cyber-card p-6 flex flex-wrap items-center justify-between gap-4"
           >
-            <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
-              <MapPin size={18} className="text-primary-600 dark:text-primary-400" />
-              <span>Lahore, Pakistan &mdash; open to remote opportunities.</span>
+            <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400 font-mono">
+              <MapPin size={16} className="text-accent-orange animate-pulse" />
+              <span>Lahore, Pakistan &mdash; open to remote software roles.</span>
             </div>
             <a
               href="#contact"
-              className="btn-primary text-sm"
+              className="btn-cyber text-[11px]"
             >
-              Contact for software engineering roles
+              PING SYSTEM CONTRACTS
             </a>
           </motion.div>
+
         </div>
+
       </div>
     </section>
   )
 }
 
-export default Experience 
+export default Experience
