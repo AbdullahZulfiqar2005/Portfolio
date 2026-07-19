@@ -115,7 +115,7 @@ const Projects = () => {
       <div className="absolute top-[20%] right-0 w-[400px] h-[400px] bg-accent-orange/[0.015] blur-[150px] pointer-events-none" />
 
       <div className="container-custom relative z-10">
-        
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -143,11 +143,10 @@ const Projects = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`font-mono text-xs font-semibold py-2 px-4 rounded-xl border transition-all duration-300 ${
-                activeCategory === cat
+              className={`font-mono text-xs font-semibold py-2 px-4 rounded-xl border transition-all duration-300 ${activeCategory === cat
                   ? 'bg-accent-orange/15 border-accent-orange text-accent-orange shadow-[0_0_10px_rgba(255,110,48,0.15)]'
                   : 'bg-white dark:bg-slate-900/35 border-slate-200 dark:border-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-800 hover:text-slate-900 dark:hover:text-white'
-              }`}
+                }`}
             >
               {cat.toUpperCase()}
             </button>
@@ -172,7 +171,7 @@ const Projects = () => {
               >
                 {/* Visual hover border overlay */}
                 <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-accent-orange/0 group-hover:bg-accent-orange transition-all duration-300" />
-                
+
                 {/* Project Header Icons */}
                 <div className="flex justify-between items-start mb-5 gap-3">
                   <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-accent-orange group-hover:shadow-[0_0_10px_rgba(255,110,48,0.2)] transition-all duration-300">
@@ -232,13 +231,13 @@ const Projects = () => {
                     >
                       <ExternalLink size={14} className="text-accent-orange" />
                       <span>
-                        {project.title === "Deep Learning Research Paper" 
-                          ? "VIEW DRIVE" 
-                          : project.title === "HomeServe" 
-                          ? "FIGMA DESIGN" 
-                          : project.title === "Bus Tracking System" 
-                          ? "WATCH DEMO" 
-                          : "LIVE DEMO"}
+                        {project.title === "Deep Learning Research Paper"
+                          ? "VIEW DRIVE"
+                          : project.title === "HomeServe"
+                            ? "FIGMA DESIGN"
+                            : project.title === "Bus Tracking System"
+                              ? "WATCH DEMO"
+                              : "LIVE DEMO"}
                       </span>
                     </a>
                   )}
