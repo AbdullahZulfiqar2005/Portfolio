@@ -1,80 +1,87 @@
 import { motion } from 'framer-motion'
-import { Terminal as TermIcon, ShieldAlert, Cpu, Network, Database, BrainCircuit, Globe, Wrench } from 'lucide-react'
+import { Cpu, Network, Database, BrainCircuit, Globe, Wrench } from 'lucide-react'
 
 const skillGroups = [
   {
     title: 'Languages',
-    subtitle: 'System, application, and scripts.',
+    subtitle: 'Systems, backend, and automation.',
     icon: <Cpu size={16} />,
     type: 'logos',
     skills: [
       { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg' },
+      { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
       { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
-      { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
       { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg' },
-      { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg' },
-      { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' }
+      { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
+      { name: 'Kotlin', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg' }
     ]
   },
   {
-    title: 'Backend & Systems',
-    subtitle: 'High reliability under computational loads.',
+    title: 'Backend & Cloud Native',
+    subtitle: 'Distributed services & data stores.',
     icon: <Database size={16} />,
     type: 'logos',
     skills: [
-      { name: 'Spring Boot', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-      { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-      { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+      { name: 'Kubernetes', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg' },
+      { name: 'FastAPI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
       { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-      { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
-      { name: 'Bash', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg' }
+      { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+      { name: 'SQLite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg' },
+      { name: 'Neo4j', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/neo4j/neo4j-original.svg' }
     ]
   },
   {
-    title: 'Mobile & Frontends',
-    subtitle: 'User interaction interfaces.',
-    icon: <Globe size={16} />,
-    type: 'logos',
-    skills: [
-      { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-      { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-      { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' }
-    ]
-  },
-  {
-    title: 'Core CS Architecture',
-    subtitle: 'Low-level structural patterns.',
-    icon: <Network size={16} />,
-    type: 'list',
-    items: [
-      { name: 'Data Structures & Algorithms' },
-      { name: 'Operating Systems & Threading' },
-      { name: 'Computer Networks (Kurose)' },
-      { name: 'Relational Database Design' },
-      { name: 'Software Design & OOP' }
-    ]
-  },
-  {
-    title: 'Toolchains & Devops',
-    subtitle: 'Compilers, pipes, and deployment.',
+    title: 'Systems & DevOps',
+    subtitle: 'Linux internals, CI/CD & runtime.',
     icon: <Wrench size={16} />,
     type: 'logos',
     skills: [
+      { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
+      { name: 'Bash', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg' },
       { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
       { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
+      { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+      { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' }
+    ]
+  },
+  {
+    title: 'Core CS & Systems',
+    subtitle: 'Low-level architecture & theory.',
+    icon: <Network size={16} />,
+    type: 'list',
+    items: [
+      { name: 'OS Kernels & Btrfs Filesystems' },
+      { name: 'Kubernetes Controllers & Reconciliation' },
+      { name: 'Go AST, go/types & Tree-sitter CPGs' },
+      { name: 'Parallel & Distributed Computing' },
+      { name: 'Algorithms & Data Structures (LC 270+)' }
+    ]
+  },
+  {
+    title: 'Web & Mobile',
+    subtitle: 'Full-stack & client interfaces.',
+    icon: <Globe size={16} />,
+    type: 'logos',
+    skills: [
+      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+      { name: 'Django', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg' },
+      { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
+      { name: 'Android', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg' },
+      { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
       { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' }
     ]
   },
   {
-    title: 'Research & Depth',
-    subtitle: 'Academic explorations.',
+    title: 'AI Infra & Security',
+    subtitle: 'Specialized engineering depth.',
     icon: <BrainCircuit size={16} />,
     type: 'list',
     items: [
-      { name: 'AI & Deep Learning (Architectures)' },
-      { name: 'Reverse Engineering (Logic Gates)' },
-      { name: 'Distributed Systems & Reliability' }
+      { name: 'Hybrid Search (SQLite WAL/FTS5 + Vectors)' },
+      { name: 'Android APK / Smali Reverse Engineering' },
+      { name: 'Graph ETL & Knowledge Graphs (Neo4j)' },
+      { name: 'AUR Package Maintenance (twin-cli-git)' },
+      { name: 'Automated Code & AST Verification' }
     ]
   }
 ]
@@ -85,7 +92,7 @@ const Skills = () => {
       <div className="absolute top-[10%] left-[-10%] w-[350px] h-[350px] bg-accent-lime/[0.015] blur-[120px] pointer-events-none" />
 
       <div className="container-custom relative z-10">
-        
+
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -113,12 +120,10 @@ const Skills = () => {
               whileHover={{ y: -4 }}
               className="cyber-card relative group flex flex-col p-6"
             >
-              {/* Corner Indicators */}
               <div className="absolute top-2 right-2 font-mono text-[8px] text-slate-400 dark:text-slate-700 select-none">
                 0x0{index + 1}
               </div>
 
-              {/* Card Title Header */}
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-accent-lime group-hover:shadow-[0_0_10px_rgba(16,185,129,0.15)] dark:group-hover:shadow-[0_0_10px_rgba(212,255,63,0.15)] transition-all duration-300">
                   {group.icon}
@@ -131,7 +136,6 @@ const Skills = () => {
 
               <div className="w-full h-[1px] bg-slate-200 dark:bg-slate-900 my-4" />
 
-              {/* Card Skill content grid */}
               {group.type === 'logos' && (
                 <div className="grid grid-cols-3 gap-2">
                   {group.skills.map((skill) => (
@@ -155,7 +159,6 @@ const Skills = () => {
                 </div>
               )}
 
-              {/* Sleek CS spec lists with hover reveal (no progress bars) */}
               {group.type === 'list' && (
                 <div className="space-y-2">
                   {group.items.map((item, idx) => (

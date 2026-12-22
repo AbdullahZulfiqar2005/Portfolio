@@ -47,7 +47,7 @@ const Hero = () => {
             className="inline-flex items-center gap-2 self-start bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-emerald-650 dark:text-accent-lime px-3 py-1.5 rounded-full mb-6"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-accent-lime animate-ping" />
-            <span>AVAILABLE FOR SOFTWARE ROLES</span>
+            <span>OPEN TO REMOTE BACKEND &amp; SYSTEMS ROLES</span>
           </motion.div>
 
           {/* Main Title Stack */}
@@ -78,7 +78,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-base sm:text-lg text-slate-600 dark:text-slate-400 font-medium max-w-lg mb-8 leading-relaxed font-sans"
           >
-            Backend + AI along with systems, Linux. Focused on operating system kernel architectures, robust backend distributed services, and machine learning pipelines.
+            Backend &amp; Systems Engineer building cloud-native Go/Kubernetes infrastructure, C++ kernel filesystem drivers, and local-first AI tooling. 14+ merged open-source contributions across CNCF OpenTelemetry, OpenKruise, urunc, Haiku OS, OWASP ZAP, and Keygate.
           </motion.p>
 
           {/* Quick Specifications list */}
@@ -90,15 +90,15 @@ const Hero = () => {
           >
             <div className="flex flex-col gap-0.5">
               <span className="text-[10px] text-slate-400 dark:text-slate-600 uppercase">core_stack</span>
-              <span className="text-slate-800 dark:text-slate-300 font-semibold">Spring Boot &amp; Go</span>
+              <span className="text-slate-800 dark:text-slate-300 font-semibold">Go · Python · C++</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] text-slate-400 dark:text-slate-600 uppercase">systems_env</span>
-              <span className="text-emerald-600 dark:text-accent-lime font-semibold">Linux (Arch Daily)</span>
+              <span className="text-[10px] text-slate-400 dark:text-slate-600 uppercase">oss_merged</span>
+              <span className="text-emerald-600 dark:text-accent-lime font-semibold">14+ PRs (CNCF &amp; OS)</span>
             </div>
             <div className="flex flex-col gap-0.5">
               <span className="text-[10px] text-slate-400 dark:text-slate-600 uppercase">focus_areas</span>
-              <span className="text-slate-800 dark:text-slate-300 font-semibold">Backend + AI Systems</span>
+              <span className="text-slate-800 dark:text-slate-300 font-semibold">K8s · Kernel · AI Infra</span>
             </div>
           </motion.div>
 

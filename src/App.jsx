@@ -16,8 +16,8 @@ function App() {
   const [terminalInput, setTerminalInput] = useState('')
   const [terminalLog, setTerminalLog] = useState([
     { type: 'sys', text: 'SYSTEM INITIALIZATION SUCCESSFUL.' },
-    { type: 'sys', text: 'CORE KERNEL: Abdullah Zulfiqar Portfolio OS v2.0.0-PROD' },
-    { type: 'sys', text: 'STATUS: Systems bias detected. Welcome, Engineer.' },
+    { type: 'sys', text: 'CORE KERNEL: Abdullah Zulfiqar Portfolio OS v2.5.0-PROD' },
+    { type: 'sys', text: 'STATUS: 14+ Merged OSS PRs (CNCF OpenTelemetry, OpenKruise, urunc, Haiku OS, OWASP ZAP, Keygate).' },
     { type: 'hint', text: 'Type "help" or click the micro-command buttons below to query.' }
   ])
 
@@ -118,8 +118,8 @@ function App() {
         newLog.push(
           { type: 'out', text: 'Available commands:' },
           { type: 'out', text: '  neofetch       - Display systems overview & specifications' },
-          { type: 'out', text: '  list-patches   - Display Haiku OS kernel patch submissions' },
-          { type: 'out', text: '  projects       - Quick summary of core projects' },
+          { type: 'out', text: '  list-patches   - Display CNCF, Haiku OS & OSS contributions' },
+          { type: 'out', text: '  projects       - Quick summary of flagship builds' },
           { type: 'out', text: '  contact        - Display communications payload' },
           { type: 'out', text: '  clear          - Flush console buffer' }
         )
@@ -130,32 +130,39 @@ function App() {
           text: `
       /\\_/\\      abdullah@portfolio
      ( o.o )     ------------------
-      > ^ <      OS: Abdullah Portfolio OS v2.0
-    /|     |\\    HOST: PUCIT, Univ. of Punjab
-   |_|_____|_|   KERNEL: Linux (Arch Linux daily driver)
-                 SHELL: React JS Custom Runtime
-                 STACK: Spring Boot, Go, C, C++, Java, Kotlin, Python
-                 CONTRIB: OWASP ZAP (Merged), Haiku OS (Patches)
-                 FOCUS: Backend + AI along with systems, Linux
+      > ^ <      OS: Abdullah Portfolio OS v2.5
+    /|     |\\    HOST: PUCIT, Univ. of Punjab (BS CS, May 2027)
+   |_|_____|_|   KERNEL: Linux (Arch Linux + Hyprland daily driver)
+                 STACK: Go, Python, C++, Java, FastAPI, Kubernetes, SQLite, Neo4j
+                 CNCF OSS: OpenTelemetry (4 merged), OpenKruise (#2600 merged), urunc (#1215 merged)
+                 KERNEL OSS: Haiku OS Btrfs (3 merged patches) | OWASP ZAP (3) | Keygate (2)
+                 FOCUS: Backend Systems, Cloud-Native Go/K8s, Linux Internals & AI Infra
 `
         })
         break
       case 'list-patches':
         newLog.push(
-          { type: 'out', text: 'Haiku OS Kernel Patches (review.haiku-os.org):' },
-          { type: 'link', text: '• btrfs_create() implementation', url: 'https://review.haiku-os.org/c/haiku/+/1531/13' },
-          { type: 'link', text: '• zstd decompression (regular extent)', url: 'https://review.haiku-os.org/c/haiku/+/10325' },
-          { type: 'link', text: '• zstd decompression (inline extent)', url: 'https://review.haiku-os.org/c/haiku/+/10309' },
-          { type: 'link', text: '• unknown compression fail-soft handling', url: 'https://review.haiku-os.org/c/haiku/+/10263' }
+          { type: 'out', text: 'CNCF & Cloud-Native Merged PRs (Go / Kubernetes / Compilers):' },
+          { type: 'link', text: '• OpenTelemetry #2079 — share go/types universe for linkname validation', url: 'https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/2079' },
+          { type: 'link', text: '• OpenTelemetry #2074 — strip ignore build tags only in leading comments', url: 'https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/2074' },
+          { type: 'link', text: '• OpenTelemetry #2014 — honor coverage implied by -covermode in nested builds', url: 'https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/2014' },
+          { type: 'link', text: '• OpenTelemetry #1963 — mixed profiled/unprofiled main packages ambiguity', url: 'https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1963' },
+          { type: 'link', text: '• OpenKruise #2600 — reset CloneSet ProgressDeadlineExceeded on new revision', url: 'https://github.com/openkruise/kruise/pull/2600' },
+          { type: 'link', text: '• urunc #1215 — unikernel unit tests for New, subnetMaskToCIDR, createFile', url: 'https://github.com/urunc-dev/urunc/pull/1215' },
+          { type: 'out', text: 'Haiku OS Kernel Patches (C++ Btrfs — review.haiku-os.org):' },
+          { type: 'link', text: '• Haiku #11258 (Merged) — btrfs: implement Volume::NumFreeBlocks()', url: 'https://review.haiku-os.org/c/haiku/+/11258' },
+          { type: 'link', text: '• Haiku #10309 (Merged) — btrfs: Zstd decompression for inline extents', url: 'https://review.haiku-os.org/c/haiku/+/10309' },
+          { type: 'link', text: '• Haiku #10263 (Merged) — btrfs: handle unknown compression without panicking', url: 'https://review.haiku-os.org/c/haiku/+/10263' },
+          { type: 'link', text: '• Haiku #13183 (Open)   — btrfs: DirectoryIterator::GetNext() full traversal', url: 'https://review.haiku-os.org/c/haiku/+/13183' }
         )
         break
       case 'projects':
         newLog.push(
-          { type: 'out', text: 'Core Projects:' },
-          { type: 'out', text: '• HomeServe  - Kotlin home services provider app' },
-          { type: 'out', text: '• ML Paper   - Deep learning architecture research paper' },
-          { type: 'out', text: '• Bus Tracker- Real-time navigation with Flutter & Firebase' },
-          { type: 'out', text: '• Chat App   - Node.js, Express & Socket.io global chat' }
+          { type: 'out', text: 'Flagship Systems & Backend Builds:' },
+          { type: 'out', text: '• Qareen          - OS-level local intelligence daemon (Go, Python, SQLite WAL/FTS5, Vector Search)' },
+          { type: 'out', text: '• Twin CLI        - Agentic Go shell wrapper published on Arch AUR (twin-cli-git)' },
+          { type: 'out', text: '• DocSmith        - Tree-sitter AST + Code Property Graph documentation engine (10x token cut)' },
+          { type: 'out', text: '• FBR-DI-Software - FBR-compliant digital invoicing backend (Python, MySQL)' }
         )
         break
       case 'contact':
@@ -214,11 +221,11 @@ function App() {
           {/* Logo / Mono Specs */}
           <div className="flex items-center gap-4">
             <span className="font-mono text-sm font-bold tracking-tight bg-slate-950 dark:bg-slate-900 px-3 py-1.5 border border-slate-200 dark:border-slate-800 rounded-md text-accent-orange">
-              AZ_SYS_v2.0
+              AZ_SYS_v2.5
             </span>
             <div className="hidden sm:flex flex-col text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-tight">
-              <span>STATUS: ACTIVE // STACK: SPRING BOOT + GO</span>
-              <span>DEV: BACKEND + AI // LINUX SYSTEMS</span>
+              <span>STATUS: ACTIVE // STACK: GO · PYTHON · C++</span>
+              <span>CNCF OSS CONTRIBUTOR // LINUX SYSTEMS</span>
             </div>
           </div>
 

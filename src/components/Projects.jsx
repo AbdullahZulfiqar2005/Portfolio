@@ -1,109 +1,105 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useMemo } from 'react'
-import { Github, ExternalLink, Code2, Database, Monitor, BarChart3, Stethoscope, Smartphone, MessageSquare, Globe, Gamepad2 } from 'lucide-react'
+import { Github, ExternalLink, Code2, Database, Monitor, Terminal, Cpu, Smartphone, MessageSquare, FileText } from 'lucide-react'
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All')
 
   const projects = [
     {
-      title: "HomeServe",
-      description: "A premium home service booking application built with Kotlin on Android. Features clean component-based layout patterns, seamless state mapping, interactive scheduling models, and real-time alerts.",
-      tech: ["Kotlin", "Android SDK", "Figma", "Jetpack Compose"],
-      demo: "https://www.figma.com/make/5RGs6uwBXimyAGyManEvHq/Home-Services-Booking-App-UI?p=f&t=JetZQPh8ZT0DkUpo-0",
-      icon: <Smartphone size={20} />,
-      category: "Mobile Development",
+      title: "Qareen — OS-Level Personal Intelligence Daemon",
+      description: "Local-first Linux developer intelligence daemon pairing Go event collectors (durable queues, idempotency, systemd) with a Python retrieval engine combining SQLite WAL + FTS5 keyword search and local vector embeddings. Features a revision-based human-in-the-loop proposal workflow verified by 45+ unit/API tests.",
+      tech: ["Go", "Python", "SQLite WAL/FTS5", "Vector Search", "systemd"],
+      github: "https://github.com/AbdullahZulfiqar2005/Qareen",
+      icon: <Cpu size={20} />,
+      category: "Systems & AI",
       inProgress: false
     },
     {
-      title: "Deep Learning Research Paper",
-      description: "A machine learning pipeline evaluating neural networks over structured scientific datasets, implementing high-performance matrix architectures, tensor graphs, and custom gradient calculations.",
-      tech: ["Python", "PyTorch", "NumPy", "TensorFlow", "Pandas"],
-      demo: "https://drive.google.com/drive/folders/1XaYkIP538ap_Aef-oDBrSMjOmnU98GEs",
-      icon: <Code2 size={20} />,
-      category: "Systems & Research",
+      title: "Twin CLI — Agentic Shell Wrapper (AUR)",
+      description: "Published Go CLI on the Arch User Repository (twin-cli-git) that intercepts terminal stdout/stderr, classifies failures via a custom taxonomy and per-language parsers, and packages windowed source-file context for fast LLM-assisted debugging.",
+      tech: ["Go", "Arch AUR", "CLI", "Error Parsers", "Linux"],
+      github: "https://github.com/AbdullahZulfiqar2005/Twin",
+      demo: "https://aur.archlinux.org/packages/twin-cli-git",
+      demoLabel: "AUR PACKAGE",
+      icon: <Terminal size={20} />,
+      category: "Systems & AI",
       inProgress: false
     },
     {
-      title: "Global Chat Application",
-      description: "A real-time chat application built on Node.js and Express with MongoDB, with a schema designed around conversation history, indexing, and efficient queries. Uses Firebase authentication for secure user management.",
-      tech: ["Node.js", "Express", "MongoDB", "Firebase", "Socket.io"],
-      github: "https://github.com/AbdullahZulfiqar2005/Chat-App",
-      demo: "https://chat-app-two-plum-14.vercel.app/",
-      icon: <MessageSquare size={20} />,
-      category: "Web Development",
+      title: "DocSmith — AST & CPG Documentation Engine",
+      description: "Multi-language automated codebase documentation engine built on Tree-sitter ASTs, Code Property Graphs (CPGs), and PageRank-ranked dependency-first traversal with token-budget fitting. Cut LLM token usage by 10x while maintaining 80% verification accuracy on CodeWikiBench.",
+      tech: ["Python", "Go", "Tree-sitter", "Code Property Graphs", "PageRank"],
+      icon: <FileText size={20} />,
+      category: "Systems & AI",
       inProgress: false
     },
     {
-      title: "Bus Tracking System",
-      description: "Real-time bus tracking application built with Flutter and Firebase, featuring live location updates and route optimization.",
-      tech: ["Flutter", "Firebase", "Dart", "Google Maps API"],
-      github: "https://github.com/AbdullahZulfiqar2005/Bus-tracking-system",
-      demo: "https://youtu.be/xAUz_XMPrqw",
-      icon: <Smartphone size={20} />,
-      category: "Mobile Development",
+      title: "FBR-DI-Software — Digital Invoicing Backend",
+      description: "Production Python + MySQL backend module integrated with ERPNext to generate FBR-compliant digital invoices with automated tax calculation, transaction-safe schema validation, and reproducible PDF generation.",
+      tech: ["Python", "MySQL", "ERPNext", "FBR Compliance", "PDF Engine"],
+      github: "https://github.com/AbdullahZulfiqar2005/FBR-DI-Software",
+      icon: <Database size={20} />,
+      category: "Backend & Cloud",
       inProgress: false
     },
     {
       title: "Arch Hyprland Dotfiles",
-      description: "A highly customized Linux distribution configuration leveraging the Arch base and Hyprland dynamic tiling window manager, built for maximum keybind efficiency and daily shell productivity.",
-      tech: ["Arch Linux", "Hyprland", "Bash Shell", "Wayland", "Lua"],
-      github: "https://github.com/AbdullahZulfiqar2005/custom-linux",
+      description: "Highly customized Arch Linux + Hyprland Wayland dynamic tiling window manager setup engineered for low-overhead systems development, keyboard-driven navigation, and daily shell productivity.",
+      tech: ["Arch Linux", "Hyprland", "Wayland", "Bash", "Shell"],
+      github: "https://github.com/AbdullahZulfiqar2005/Arch-Hyprland-Dot-Files",
       demo: "https://github.com/AbdullahZulfiqar2005/Arch-Hyprland-Dot-Files/blob/main/images/output.gif",
+      demoLabel: "PREVIEW GIF",
       icon: <Monitor size={20} />,
-      category: "Systems & Research",
+      category: "Systems & AI",
       inProgress: false
     },
     {
-      title: "NADRA Database System",
-      description: "A secure relational database application for handling regional citizens record systems. Optimized SQL queries, relational schemas, role-based controls, input validators, and analytical generation.",
-      tech: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
-      github: "https://github.com/AbdullahZulfiqar2005/NADRA-Database",
-      icon: <Database size={20} />,
-      category: "Web Development",
+      title: "HomeServe — Kotlin Android App",
+      description: "Native Android home services booking application built with Kotlin and Jetpack Compose, featuring clean state management, interactive scheduling models, and real-time booking alerts.",
+      tech: ["Kotlin", "Android SDK", "Jetpack Compose", "Figma"],
+      github: "https://github.com/AbdullahZulfiqar2005/Home-Service-App",
+      demo: "https://www.figma.com/make/5RGs6uwBXimyAGyManEvHq/Home-Services-Booking-App-UI?p=f&t=JetZQPh8ZT0DkUpo-0",
+      demoLabel: "FIGMA DESIGN",
+      icon: <Smartphone size={20} />,
+      category: "Mobile & Web",
       inProgress: false
     },
     {
-      title: "Data Analysis Toolchain",
-      description: "A custom Python-based analytics pipeline to ingest, parse, and analyze CSV, Excel, and JSON data matrices, presenting high-fidelity plots via a clean Flask backend web application.",
-      tech: ["Python", "Flask", "Pandas", "Matplotlib", "Plotly"],
-      github: "https://github.com/AbdullahZulfiqar2005/data-visualization",
-      demo: "https://youtu.be/G7XE-2b_-54",
-      icon: <BarChart3 size={20} />,
-      category: "Systems & Research",
+      title: "Global Chat Application",
+      description: "Real-time global chat platform built with Node.js, Express, Socket.io, and MongoDB with indexed conversation schemas and Firebase Authentication for secure session management.",
+      tech: ["Node.js", "Express", "MongoDB", "Firebase", "Socket.io"],
+      github: "https://github.com/AbdullahZulfiqar2005/Chat-App",
+      demo: "https://chat-app-two-plum-14.vercel.app/",
+      demoLabel: "LIVE DEMO",
+      icon: <MessageSquare size={20} />,
+      category: "Mobile & Web",
       inProgress: false
     },
     {
-      title: "MedicAI Center",
-      description: "A comprehensive telemedicine application connecting patients with healthcare providers, utilizing AI models to scan diagnostics reports and generate voice-enabled clinical explanations.",
-      tech: ["React", "Node.js", "MongoDB", "AI Models", "WebRTC"],
-      icon: <Stethoscope size={20} />,
-      category: "Web Development",
-      inProgress: true
-    },
-    {
-      title: "Google Homepage Clone",
-      description: "A pixel-perfect clone of Google's homepage with responsive design and interactive search functionality.",
-      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-      github: "https://github.com/AbdullahZulfiqar2005/google-clone",
-      demo: "https://abdullahzulfiqar2005.github.io/Google-Clone",
-      icon: <Globe size={20} />,
-      category: "Mini-Project",
+      title: "Real-Time Bus Tracking System",
+      description: "Live transit tracking mobile app built with Flutter, Dart, Firebase, and Google Maps API providing real-time GPS telemetry and route visibility.",
+      tech: ["Flutter", "Dart", "Firebase", "Google Maps API"],
+      github: "https://github.com/AbdullahZulfiqar2005/Bus-tracking-system",
+      demo: "https://youtu.be/xAUz_XMPrqw",
+      demoLabel: "WATCH DEMO",
+      icon: <Smartphone size={20} />,
+      category: "Mobile & Web",
       inProgress: false
     },
     {
-      title: "Chess Game",
-      description: "Interactive chess game with move validation, game state management, and a clean user interface.",
-      tech: ["HTML5", "CSS3", "JavaScript", "Game Logic"],
-      github: "https://github.com/AbdullahZulfiqar2005/chess-game",
-      demo: "https://abdullahzulfiqar2005.github.io/Chess",
-      icon: <Gamepad2 size={20} />,
-      category: "Mini-Project",
+      title: "Deep Learning Research Pipeline",
+      description: "Experimental deep learning pipeline evaluating custom neural network architectures over structured scientific datasets with reproducible training and gradient evaluation workflows.",
+      tech: ["Python", "PyTorch", "NumPy", "TensorFlow", "Pandas"],
+      demo: "https://drive.google.com/drive/folders/1XaYkIP538ap_Aef-oDBrSMjOmnU98GEs",
+      demoLabel: "VIEW PAPER",
+      icon: <Code2 size={20} />,
+      category: "Systems & AI",
       inProgress: false
     }
   ]
 
-  const categories = useMemo(() => ["All", "Systems & Research", "Web Development", "Mobile Development", "Mini-Project"], [])
+  const categories = useMemo(() => ["All", "Systems & AI", "Backend & Cloud", "Mobile & Web"], [])
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'All') return projects
@@ -159,7 +155,7 @@ const Projects = () => {
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <motion.div
                 layout
                 key={project.title}
@@ -169,10 +165,8 @@ const Projects = () => {
                 transition={{ duration: 0.4 }}
                 className="cyber-card group p-6 flex flex-col h-full"
               >
-                {/* Visual hover border overlay */}
                 <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-accent-orange/0 group-hover:bg-accent-orange transition-all duration-300" />
 
-                {/* Project Header Icons */}
                 <div className="flex justify-between items-start mb-5 gap-3">
                   <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-accent-orange group-hover:shadow-[0_0_10px_rgba(255,110,48,0.2)] transition-all duration-300">
                     {project.icon}
@@ -189,7 +183,6 @@ const Projects = () => {
                   </div>
                 </div>
 
-                {/* Info titles */}
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white font-mono tracking-tight mb-2 group-hover:text-accent-orange transition-colors duration-200">
                   {project.title}
                 </h3>
@@ -197,7 +190,6 @@ const Projects = () => {
                   {project.description}
                 </p>
 
-                {/* Tech stacks tags */}
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {project.tech.map((tech) => (
                     <span
@@ -209,7 +201,6 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {/* Active Action Anchors */}
                 <div className="flex items-center gap-4 mt-auto pt-4 border-t border-slate-200 dark:border-slate-900/60 font-mono text-xs">
                   {project.github && (
                     <a
@@ -230,15 +221,7 @@ const Projects = () => {
                       className="text-accent-orange hover:underline flex items-center gap-1.5 group/link transition-colors duration-200"
                     >
                       <ExternalLink size={14} className="text-accent-orange" />
-                      <span>
-                        {project.title === "Deep Learning Research Paper"
-                          ? "VIEW DRIVE"
-                          : project.title === "HomeServe"
-                            ? "FIGMA DESIGN"
-                            : project.title === "Bus Tracking System"
-                              ? "WATCH DEMO"
-                              : "LIVE DEMO"}
-                      </span>
+                      <span>{project.demoLabel || "LIVE DEMO"}</span>
                     </a>
                   )}
                 </div>
